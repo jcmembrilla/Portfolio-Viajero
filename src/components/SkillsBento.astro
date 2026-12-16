@@ -1,0 +1,149 @@
+---
+import { Wrench, Laptop, Sprout, Zap, Wifi, Paintbrush, MessageSquare } from 'lucide-astro';
+
+const services = [
+  {
+    icon: Wrench,
+    accent: 'forest' as const,
+    title: 'Mantenimiento, electricidad y construcción',
+    description: 'Mano de obra resolutiva para el día a día y mejoras del espacio.',
+    items: [
+      'Instalaciones eléctricas domiciliarias básicas',
+      'Reparaciones generales y mantenimiento preventivo',
+      'Albañilería básica, pintura y arreglos',
+      'Mantenimiento de cabañas, campings y espacios verdes',
+    ],
+    tags: ['Electricidad', 'Oficios', 'Mantenimiento'],
+  },
+  {
+    icon: Laptop,
+    accent: 'blue' as const,
+    title: 'Tecnología, redes y desarrollo web',
+    description: 'Soporte digital para que tu operación no se detenga.',
+    items: [
+      'Soporte técnico de PC y notebooks',
+      'Configuración de redes Wi-Fi y conectividad',
+      'Diseño y mantenimiento de páginas web',
+      'Resolución de problemas informáticos del día a día',
+    ],
+    tags: ['Soporte IT', 'Web', 'Wi-Fi'],
+  },
+  {
+    icon: Sprout,
+    accent: 'amber' as const,
+    title: 'Actitud práctica y ganas de aprender',
+    description:
+      'No necesito saberlo todo de entrada: me involucro, pregunto, aprendo rápido y aporto buena energía donde haga falta.',
+    items: [
+      'Apoyo en tareas generales, orden y lo que pida el día a día',
+      'Puedo colaborar en cocina básica o atención si el lugar lo necesita',
+      'Me adapto fácil a rutinas nuevas y a distintos equipos de trabajo',
+      'Responsabilidad, trato respetuoso y compromiso con lo que tomo',
+    ],
+    tags: ['Actitud', 'Aprendizaje', 'Compromiso'],
+  },
+];
+
+const accentStyles = {
+  forest: {
+    iconWrap: 'bg-forest-500/10 text-forest-400 ring-1 ring-forest-500/20',
+    badge: 'text-forest-400',
+    dot: 'bg-forest-500',
+  },
+  blue: {
+    iconWrap: 'bg-sky-500/10 text-sky-400 ring-1 ring-sky-500/20',
+    badge: 'text-sky-400',
+    dot: 'bg-sky-400',
+  },
+  amber: {
+    iconWrap: 'bg-amber-500/10 text-amber-400 ring-1 ring-amber-500/20',
+    badge: 'text-amber-400',
+    dot: 'bg-amber-500',
+  },
+  rose: {
+    iconWrap: 'bg-rose-500/10 text-rose-400 ring-1 ring-rose-500/20',
+    badge: 'text-rose-400',
+    dot: 'bg-rose-400',
+  },
+};
+---
+
+<section id="servicios" class="py-16 sm:py-20 lg:py-24">
+  <div class="container-page">
+    <div class="max-w-2xl">
+      <p class="section-label">
+        <span class="inline-block h-px w-6 bg-forest-500" aria-hidden="true"></span>
+        En qué puedo sumar
+      </p>
+      <h2 class="section-title">Experiecia y predisposición</h2>
+      <p class="section-description">
+        Tengo experiencia y formación en lo técnico y lo digital. Cuando hace falta cubrir otra tarea, me adapto y
+        aprendo rápido.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+      {services.map((service) => {
+        const styles = accentStyles[service.accent];
+        const Icon = service.icon;
+        return (
+          <article class="card card-hover group relative overflow-hidden p-6 sm:p-7">
+            <div class="flex items-start gap-4">
+              <div class={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${styles.iconWrap}`}>
+                <Icon class="h-6 w-6" aria-hidden="true" />
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-lg font-semibold tracking-tight text-slate-100 sm:text-xl">
+                  {service.title}
+                </h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-400">
+                  {service.description}
+                </p>
+              </div>
+            </div>
+
+            <ul class="mt-5 space-y-2.5">
+              {service.items.map((item) => (
+                <li class="flex items-start gap-3 text-sm text-slate-300">
+                  <span class={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${styles.dot}`} aria-hidden="true"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+              {service.tags.map((tag) => (
+                <span class="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium tracking-wide text-slate-400">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Banda de herramientas rápidas / confianza -->
+    <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl border border-white/5 bg-white/[0.02] px-5 py-4 text-sm text-slate-400">
+      <span class="inline-flex items-center gap-2">
+        <Zap class="h-4 w-4 text-amber-400" aria-hidden="true" />
+        Resolución práctica
+      </span>
+      <span class="hidden h-4 w-px bg-white/10 sm:block" aria-hidden="true"></span>
+      <span class="inline-flex items-center gap-2">
+        <Wifi class="h-4 w-4 text-sky-400" aria-hidden="true" />
+        Soporte digital
+      </span>
+      <span class="hidden h-4 w-px bg-white/10 sm:block" aria-hidden="true"></span>
+      <span class="inline-flex items-center gap-2">
+        <Paintbrush class="h-4 w-4 text-forest-400" aria-hidden="true" />
+        Mantenimiento y mejoras
+      </span>
+      <span class="hidden h-4 w-px bg-white/10 sm:block" aria-hidden="true"></span>
+      <span class="inline-flex items-center gap-2">
+        <MessageSquare class="h-4 w-4 text-rose-400" aria-hidden="true" />
+        Buena comunicación y trato
+      </span>
+    </div>
+  </div>
+</section>

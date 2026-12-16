@@ -1,0 +1,221 @@
+---
+import { MessageCircle, Copy, MapPin, ArrowDown, GraduationCap, ChevronLeft, ChevronRight } from 'lucide-astro';
+import { profile, whatsappLink, shareMessage } from '@/data/profile';
+
+const photos = [
+  { src: '/images/foto-1.jpeg', alt: `Foto de ${profile.name}` },
+  { src: '/images/foto-2.jpeg', alt: `Foto de ${profile.name} en viaje` },
+  { src: '/images/foto-3.jpeg', alt: `Foto de ${profile.name} en ruta` },
+];
+---
+
+<section id="inicio" class="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
+  <!-- Decoración de fondo sutil -->
+  <div class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute top-20 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-forest-500/10 blur-3xl sm:h-96 sm:w-96"></div>
+    <div class="absolute right-0 bottom-0 h-64 w-64 rounded-full bg-amber-500/5 blur-3xl"></div>
+  </div>
+
+  <div class="container-page">
+    <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+      <!-- Columna texto -->
+      <div class="order-2 lg:order-1">
+        <p class="section-label">
+          <span class="inline-block h-px w-6 bg-forest-500" aria-hidden="true"></span>
+          Docente · Analista de sistemas
+        </p>
+
+        <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-slate-50 sm:text-5xl lg:text-6xl">
+          <span class="block text-balance">{profile.headline}</span>
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+          Soy <span class="font-medium text-slate-200">{profile.name}</span>, docente y analista de sistemas.
+          Estoy abierto a oportunidades de
+          <span class="text-slate-300"> trabajo, colaboración o voluntariado</span>.
+          Tengo base en <span class="text-slate-300">mantenimiento/electricidad</span> y
+          <span class="text-slate-300">tecnología</span>, con la mejor predisposición para aprender y ayudar en lo que haga falta.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <span class="pill">
+            <MapPin class="h-3.5 w-3.5 text-forest-400" aria-hidden="true" />
+            {profile.availability}
+          </span>
+          <span class="pill">
+            <GraduationCap class="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+            Desarrollo web full stack
+          </span>
+          <span class="pill">
+            <GraduationCap class="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+            Analista de sistemas
+          </span>
+          <span class="pill">
+            <GraduationCap class="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+            Electricista instalador
+          </span>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <MessageCircle class="h-4 w-4" aria-hidden="true" />
+            Enviar WhatsApp
+          </a>
+          <button
+            type="button"
+            class="btn-secondary"
+            data-copy-text={shareMessage}
+            data-copy-label="Copiar mensaje para compartir"
+            data-copied-label="¡Mensaje copiado!"
+          >
+            <Copy class="h-4 w-4" aria-hidden="true" />
+            <span data-copy-btn-label>Copiar mensaje para compartir</span>
+          </button>
+        </div>
+
+        <p class="mt-4 text-xs text-slate-500">
+          Abierto a propuestas: trabajo fijo, colaboración o una experiencia de voluntariado para empezar.
+        </p>
+      </div>
+
+      <!-- Columna foto / carrusel -->
+      <div class="order-1 flex justify-center lg:order-2 lg:justify-end">
+        <div class="relative">
+          <!-- Marco decorativo -->
+          <div class="absolute -inset-4 rounded-[2rem] border border-forest-500/15 bg-forest-500/[0.03]" aria-hidden="true"></div>
+          <div class="absolute -top-6 -right-6 h-24 w-24 rounded-full border border-amber-500/20 bg-amber-500/5" aria-hidden="true"></div>
+          <div class="absolute -bottom-4 -left-4 h-16 w-16 rounded-full border border-forest-500/20 bg-forest-500/5" aria-hidden="true"></div>
+
+          <div class="relative h-72 w-72 overflow-hidden rounded-[1.75rem] border border-white/10 bg-base-900 shadow-soft sm:h-80 sm:w-80 lg:h-[24rem] lg:w-[22rem]" data-carousel>
+            <div class="flex h-full w-full transition-transform duration-500 ease-out" data-carousel-track>
+              {photos.map((photo, index) => (
+                <div class="relative h-full w-full shrink-0" data-carousel-slide>
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    width="800"
+                    height="1000"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    fetchpriority={index === 0 ? 'high' : 'auto'}
+                    class="h-full w-full object-cover"
+                    draggable="false"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <!-- Overlay -->
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-base-950/55 via-transparent to-transparent"></div>
+
+            <!-- Controles -->
+            <div class="absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-between px-3">
+              <button
+                type="button"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-base-950/45 text-slate-100 backdrop-blur transition hover:bg-base-950/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-500"
+                aria-label="Foto anterior"
+                data-carousel-prev
+              >
+                <ChevronLeft class="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-base-950/45 text-slate-100 backdrop-blur transition hover:bg-base-950/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-500"
+                aria-label="Foto siguiente"
+                data-carousel-next
+              >
+                <ChevronRight class="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <!-- Pie -->
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+              <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-base-950/70 px-3 py-1.5 text-xs text-slate-200 backdrop-blur">
+                <span class="h-2 w-2 rounded-full bg-forest-400" aria-hidden="true"></span>
+                Abierto a nuevas oportunidades
+              </div>
+              <div class="flex items-center gap-1.5" aria-label="Indicadores de fotos">
+                {photos.map((_, index) => (
+                  <button
+                    type="button"
+                    class={`h-1.5 rounded-full transition-all ${index === 0 ? 'w-5 bg-forest-400' : 'w-1.5 bg-white/40 hover:bg-white/70'}`}
+                    aria-label={`Ir a la foto ${index + 1}`}
+                    aria-current={index === 0 ? 'true' : 'false'}
+                    data-carousel-dot={index}
+                  ></button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 hidden justify-center lg:flex">
+      <a href="#servicios" class="inline-flex flex-col items-center gap-2 text-xs text-slate-500 transition-colors hover:text-slate-300" aria-label="Bajar a la sección de servicios">
+        <span>Conocé cómo puedo sumar</span>
+        <ArrowDown class="h-4 w-4 animate-bounce" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setupCarousels() {
+    const carousels = document.querySelectorAll<HTMLElement>('[data-carousel]');
+
+    carousels.forEach((carousel) => {
+      if (carousel.dataset.ready === 'true') return;
+      carousel.dataset.ready = 'true';
+
+      const track = carousel.querySelector<HTMLElement>('[data-carousel-track]');
+      const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
+      const prev = carousel.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+      const next = carousel.querySelector<HTMLButtonElement>('[data-carousel-next]');
+      const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]'));
+      if (!track || slides.length === 0) return;
+
+      let index = 0;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const render = () => {
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((dot, i) => {
+          const active = i === index;
+          dot.setAttribute('aria-current', active ? 'true' : 'false');
+          dot.className = `h-1.5 rounded-full transition-all ${active ? 'w-5 bg-forest-400' : 'w-1.5 bg-white/40 hover:bg-white/70'}`;
+        });
+      };
+
+      const goTo = (nextIndex: number) => {
+        index = (nextIndex + slides.length) % slides.length;
+        render();
+      };
+
+      prev?.addEventListener('click', () => goTo(index - 1));
+      next?.addEventListener('click', () => goTo(index + 1));
+      dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+
+      // Auto-avance suave (se desactiva si el usuario prefiere menos movimiento)
+      if (!reduceMotion && slides.length > 1) {
+        let timer = window.setInterval(() => goTo(index + 1), 4500);
+        const stop = () => window.clearInterval(timer);
+        const start = () => {
+          stop();
+          timer = window.setInterval(() => goTo(index + 1), 4500);
+        };
+        carousel.addEventListener('mouseenter', stop);
+        carousel.addEventListener('mouseleave', start);
+        carousel.addEventListener('focusin', stop);
+        carousel.addEventListener('focusout', start);
+        carousel.addEventListener('touchstart', stop, { passive: true });
+        carousel.addEventListener('touchend', start, { passive: true });
+      }
+
+      render();
+    });
+  }
+
+  setupCarousels();
+  document.addEventListener('astro:page-load', setupCarousels);
+</script>
