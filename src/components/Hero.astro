@@ -1,11 +1,12 @@
 ---
 import { MessageCircle, Copy, MapPin, ArrowDown, GraduationCap, ChevronLeft, ChevronRight } from 'lucide-astro';
 import { profile, whatsappLink, shareMessage } from '@/data/profile';
+import { withBase } from '@/utils/paths';
 
 const photos = [
-  { src: '/images/foto-1.jpeg', alt: `Foto de ${profile.name}` },
-  { src: '/images/foto-2.jpeg', alt: `Foto de ${profile.name} en viaje` },
-  { src: '/images/foto-3.jpeg', alt: `Foto de ${profile.name} en ruta` },
+  { src: withBase('/images/foto-1.jpeg'), alt: `Foto de ${profile.name}` },
+  { src: withBase('/images/foto-2.jpeg'), alt: `Foto de ${profile.name} en viaje` },
+  { src: withBase('/images/foto-3.jpeg'), alt: `Foto de ${profile.name} en ruta` },
 ];
 ---
 

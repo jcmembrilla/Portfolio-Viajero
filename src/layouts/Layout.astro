@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
+import { withBase } from '@/utils/paths';
 
 interface Props {
   title?: string;
@@ -11,10 +12,12 @@ interface Props {
 const {
   title = 'Portfolio viajero | Juan Cruz',
   description = 'Docente y analista de sistemas. Desarrollo web full stack y electricista instalador. Abierto a oportunidades de trabajo, colaboración o voluntariado.',
-  image = '/og-image.svg',
+  image = withBase('/og-image.svg'),
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://tudominio.com');
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://jcmembrilla.github.io');
+const ogImageURL = new URL(image, Astro.site ?? 'https://jcmembrilla.github.io');
+const faviconURL = withBase('/favicon.svg');
 ---
 
 <!doctype html>
@@ -35,16 +38,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://tudomini
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={ogImageURL} />
     <meta property="og:locale" content="es_AR" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image" content={ogImageURL} />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={faviconURL} />
   </head>
   <body>
     <a

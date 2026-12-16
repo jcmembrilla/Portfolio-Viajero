@@ -1,3 +1,5 @@
+import { withBase } from '@/utils/paths';
+
 export const profile = {
   name: 'Juan Cruz',
   age: 35,
@@ -14,7 +16,7 @@ export const profile = {
   instagramUrl: 'https://instagram.com/jc.membrilla',
   instagramHandle: '@jc.membrilla',
   email: 'membrillajc@gmail.com',
-  cvUrl: '/cv-juan-cruz.pdf',
+  cvUrl: withBase('/cv-juan-cruz.pdf'),
 } as const;
 
 export const whatsappLink = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(profile.whatsappMessage)}`;
